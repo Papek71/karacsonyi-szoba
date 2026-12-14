@@ -2,7 +2,14 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1b1410">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Karácsonyi szoba">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>A karácsonyi szoba</title>
 <meta name="claude:search" content="Telefonon játszható karácsonyi szabadulószoba-játék valósághű képekkel. Egy bezárt ajtó kódját kell kinyomozni, majd a nappaliban a tárgyakra koppintva tíz feladat bukkan elő: képkirakó, memóriajáték, párosítás, beugratós és számolós kérdések, internetes és YouTube-os kutatás. Minden megoldott feladat után új díszkészlet kerül a csupasz fenyőfára, odakint pedig egyre sötétebb lesz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +30,7 @@ button{font:inherit;cursor:pointer}
 <body>
 
 <style>
-#app{max-width:620px;margin:0 auto;padding:10px 12px 30px}
+#app{max-width:620px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 12px max(30px,env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:2px 0 10px}
 header h1{font-size:28px;color:var(--gold);flex:1;white-space:nowrap;text-shadow:0 2px 8px #000a}
 #count{font-weight:900;color:var(--gold);background:#0006;border:1px solid #ffd16666;border-radius:999px;padding:4px 12px;font-size:14px}
@@ -309,6 +316,12 @@ function confetti(){const c=document.createElement('canvas');c.style.cssText='po
  const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const R=(a,b)=>a+Math.random()*(b-a);const p=Array.from({length:160},()=>({x:R(0,c.width),y:R(-c.height,0),v:R(120,260),r:R(0,6),s:R(6,11),c:['#d62839','#ffd166','#2fa15e','#fff','#3a86ff'][Math.floor(R(0,5))]}));
  const t0=performance.now();let last=t0;const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v*dt;q.r+=dt*5;x.save();x.translate(q.x+Math.sin(q.r)*10,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});if(now-t0<6000)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 
+/* fullscreen on first tap */
+let wantFull=true;
+function goFull(){const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(!wantFull||document.fullscreenElement||document.webkitFullscreenElement||!rq)return;try{const r=rq.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+document.addEventListener('pointerdown',goFull,true);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&!document.hidden)wantFull=false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wantFull=true});
 if(st.door)room();else door();
 }
 </script>

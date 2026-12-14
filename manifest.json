@@ -1,0 +1,22 @@
+{
+ "name": "A karácsonyi szoba",
+ "short_name": "Karácsonyi szoba",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "portrait",
+ "background_color": "#1b1410",
+ "theme_color": "#1b1410",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
