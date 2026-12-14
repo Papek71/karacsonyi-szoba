@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A karácsonyi szoba</title>
+<meta name="claude:search" content="Telefonon játszható karácsonyi szabadulószoba-játék valósághű képekkel. Egy bezárt ajtó kódját kell kinyomozni, majd a nappaliban a tárgyakra koppintva tíz feladat bukkan elő: képkirakó, memóriajáték, párosítás, beugratós és számolós kérdések, internetes és YouTube-os kutatás. Minden megoldott feladat után új díszkészlet kerül a csupasz fenyőfára, odakint pedig egyre sötétebb lesz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff8ec;--mut:#e9e2d4;--gold:#ffd166;--red:#d62839;--paper:#fff4d6;--bg:#1b1410}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#3a2a1e,var(--bg) 70%);overflow-x:clip}
+h1,h2{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{max-width:620px;margin:0 auto;padding:10px 12px 30px}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:2px 0 10px}
+header h1{font-size:28px;color:var(--gold);flex:1;white-space:nowrap;text-shadow:0 2px 8px #000a}
+#count{font-weight:900;color:var(--gold);background:#0006;border:1px solid #ffd16666;border-radius:999px;padding:4px 12px;font-size:14px}
+.lead{color:var(--mut);margin:0 0 10px;font-size:15px}
+.scene{position:relative;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px #000c,0 0 0 2px #ffd16655;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#2a2019}
+.scene>img{display:block;width:100%;height:100%;object-fit:cover}
+.hot{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;padding:0;background:none;z-index:5;border-radius:50%}
+.hot .gl{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle,#fffef5cc 0,#fff6d699 18%,#ffe9a833 42%,transparent 70%);opacity:.12;animation:glint var(--d,4s) ease-in-out infinite;animation-delay:var(--o,0s);pointer-events:none}
+@keyframes glint{0%,80%,100%{opacity:.12;transform:scale(.55)}88%{opacity:.7;transform:scale(1.25)}95%{opacity:.25;transform:scale(.8)}}
+.hot:active .gl{opacity:.9}
+.hot.done{display:none}
+.hot:focus-visible{outline:3px solid var(--gold);border-radius:50%}
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);transition:transform .45s;background:#1f1610ee;border:2px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:14px;font-weight:800;z-index:40;max-width:92vw;text-align:center;box-shadow:0 10px 30px #000a}
+.toast.show{transform:translate(-50%,0)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:linear-gradient(#e63946,#b5172a);color:#fff;font-weight:900;font-size:17px;box-shadow:0 4px 0 #7d0f14}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7d0f14}
+.btn.gold{background:linear-gradient(#ffe08a,#f5b82e);color:#4a2c00;box-shadow:0 4px 0 #a5740e}
+.btn.ghost{background:#3a261014;color:#3a2610;box-shadow:none;font-weight:700;font-size:15px}
+.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#tw span{position:absolute;width:3.2%;aspect-ratio:1;margin:-1.6% 0 0 -1.6%;border-radius:50%;background:radial-gradient(circle,#fffbe6 0,#ffe6a0cc 22%,#ffb34744 50%,transparent 72%);opacity:.15;animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.08;transform:scale(.6)}50%{opacity:.95;transform:scale(1.15)}}
+#mus{position:fixed;right:14px;bottom:14px;z-index:35;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid #ffd16688;background:#1f1610e6;color:var(--gold);font-weight:900}
+</style>
+<div id="app">
+ <header><h1>A karácsonyi szoba</h1><span id="count"></span></header>
+ <p class="lead" id="lead"></p>
+ <div id="view"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- task card -->
+<style>
+#modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:12px;background:#0a0603b8}
+#modal.show{display:flex}
+.paper{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:var(--paper);color:#3a2610;border-radius:12px;padding:22px 18px 18px;box-shadow:0 20px 50px #000c,inset 0 0 40px #c9a25a55;border:2px solid #d9b46a;animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.paper h2{font-size:30px;color:#b5172a;margin-bottom:6px}
+.paper .q{font-weight:900;font-size:18px;margin:8px 0}
+.paper a.lnk{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 4px 0;padding:9px 13px;border-radius:12px;background:#3a2610;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.row{display:flex;gap:8px;margin-top:10px}
+.row input{flex:1;font:inherit;font-size:18px;padding:10px 12px;border-radius:12px;border:2px solid #3a261055;background:#fff;color:#3a2610;min-height:48px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{min-height:48px;border-radius:12px;border:2px solid #3a261033;background:#fff;color:#3a2610;font-weight:800;text-align:start;padding:10px 14px}
+.opt.bad{background:#ffd9d9;border-color:#b5172a;animation:shake .4s}
+.opt.good{background:#d6f5d6;border-color:#1f7a4d}
+.msg{min-height:24px;font-weight:800;margin-top:8px}
+.msg.bad{color:#b5172a;animation:shake .4s}
+.msg.good{color:#1f7a4d}
+.close{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:#3a261014;color:#3a2610;font-size:22px;font-weight:900}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="paper" id="paper"></div></div>
+
+<!-- puzzles -->
+<style>
+.jig{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%;max-width:330px;aspect-ratio:1;margin:10px auto 0;background:#3a2610;padding:3px;border-radius:10px}
+.jig button{border:0;padding:0;border-radius:4px;background-size:300% 300%;transition:transform .15s,outline .15s}
+.jig button.sel{outline:4px solid var(--gold);transform:scale(.92)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.card{aspect-ratio:3/4;border:0;border-radius:10px;padding:0;perspective:600px;background:none}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.card.open .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.card .f{background:repeating-linear-gradient(45deg,#b5172a 0 8px,#d62839 8px 16px);border:3px solid #ffd166}
+.card .b{background:#fff;border:3px solid #1f7a4d;transform:rotateY(180deg)}
+.card .b{padding:0;overflow:hidden}
+.card.ok .b{background:#d6f5d6}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs button{min-height:48px;border-radius:12px;border:2px solid #3a261033;background:#fff;color:#3a2610;font-weight:800;padding:8px}
+.pairs button.sel{border-color:#f5b82e;background:#fff1c7}
+.pairs button.ok{background:#d6f5d6;border-color:#1f7a4d;opacity:.75}
+.pairs button.bad{background:#ffd9d9;animation:shake .4s}
+.keypad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-top:10px}
+.keypad button{height:56px;border-radius:12px;border:0;background:linear-gradient(#e8c77a,#b8923f);color:#3a2610;font-size:22px;font-weight:900;box-shadow:0 3px 0 #7a5a1a}
+.screen{font:900 30px/1 ui-monospace,monospace;letter-spacing:10px;text-align:center;background:#1d2b1d;color:#7fff7f;border-radius:10px;padding:12px;margin:6px auto 0;max-width:220px;text-shadow:0 0 6px #7fff7f}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const view=$('#view');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const gg=q=>`<a class="lnk" href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔍 Google: ${q}</a>`;
+const yt=q=>`<a class="lnk" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">▶ YouTube: ${q}</a>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let ac;function chime(ok=true){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[784,988,1175,1568]:[220,180];notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;const t=ac.currentTime+i*.09;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(ok?.15:.07,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)})}catch(e){}}
+function bell(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const now=ac.currentTime;
+ const out=ac.createGain();out.gain.value=.45;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=2500;out.connect(hp).connect(ac.destination);
+ for(let k=0;k<9;k++){const t=now+Math.random()*.28+(k<2?0:.02),amp=.16*(.6+Math.random()*.4),base=4200+Math.random()*2600;
+  [1,1.52,2.03].forEach((m,j)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=base*m;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp/(j*1.5+1),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.18-j*.04);o.connect(g).connect(out);o.start(t);o.stop(t+.2)});
+  const n=ac.createBufferSource(),bf=ac.createBuffer(1,Math.floor(ac.sampleRate*.025),ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=9500;bp.Q.value=2;const ng=ac.createGain();ng.gain.value=amp*.5;n.buffer=bf;n.connect(bp).connect(ng).connect(out);n.start(t)}
+}catch(e){}}
+const Music=(()=>{let on=false,timer,t0=0,cursor=0,master,rev;
+ const N={'s,':293.66,'t,':369.99,d:392,r:440,m:493.88,f:523.25,s:587.33};
+ const mel=[['m',1],['f',1],['s',2],['s',2],['f',1],['m',1],['r',2],['r',2],['m',1],['f',1],['s',2],['s',2],['m',1],['r',1],['d',2],['d',2],
+  ['r',1],['r',1],['m',2],['d',2],['r',1],['r',1],['m',2],['d',2],['r',1],['r',1],['m',2],['d',2],['t,',1],['s,',1],['d',2],['d',2]];
+ const CH={G:[[98,196],[196,246.94,293.66]],D:[[73.42,146.83],[185,220,293.66]]};
+ const prog=['G','D','G','G','D','G','D','G'];
+ const E=.42;let EV=[],LEN=0;
+ (function build(){let t=0;for(let pass=0;pass<2;pass++){let e=0;mel.forEach(([n,l])=>{
+   if(e%6===0){const c=CH[prog[e/6]];EV.push({k:'pad',t,f:c[1],d:6*E});EV.push({k:'bass',t,f:c[0][pass],d:6*E})}
+   EV.push({k:'pno',t,f:N[n],v:l===2?.2:.16});if(pass===1)EV.push({k:'bel',t,f:N[n]*2,v:.05});
+   e+=l;t+=l*E});t+=E*2}
+  EV.push({k:'pad',t,f:CH.G[1],d:5*E});EV.push({k:'bel',t,f:784,v:.06});EV.push({k:'bel',t:t+E,f:987.77,v:.05});EV.push({k:'bel',t:t+2*E,f:1174.66,v:.05});
+  LEN=t+6*E})();
+ function init(){master=ac.createGain();master.gain.value=1.7;const comp=ac.createDynamicsCompressor();master.connect(comp).connect(ac.destination);
+  rev=ac.createConvolver();const len=ac.sampleRate*2.6,ir=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  rev.buffer=ir;const wet=ac.createGain();wet.gain.value=.32;rev.connect(wet).connect(master)}
+ function out(g){g.connect(master);g.connect(rev)}
+ function pno(f,t,v){const g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(5200,t);lp.frequency.exponentialRampToValueAtTime(1200,t+1.2);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);g.connect(lp);out(lp);
+  [[1,1],[2.001,.5],[3.003,.22],[4.008,.12],[5.02,.05]].forEach(([m,a],i)=>{const o=ac.createOscillator(),gg=ac.createGain();o.type=i?'sine':'triangle';o.frequency.value=f*m;o.detune.value=(Math.random()-.5)*4;gg.gain.value=a;o.connect(gg).connect(g);o.start(t);o.stop(t+2.3)})}
+ function bel(f,t,v){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);out(g);
+  [[1,1],[2.76,.35],[5.4,.15],[8.93,.06]].forEach(([m,a])=>{const o=ac.createOscillator(),gg=ac.createGain();o.frequency.value=f*m;gg.gain.value=a;o.connect(gg).connect(g);o.start(t);o.stop(t+2.7)})}
+ function pad(fs,t,d){const g=ac.createGain(),lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.Q.value=.5;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.022,t+.7);g.gain.setValueAtTime(.022,t+d-.3);g.gain.linearRampToValueAtTime(.0001,t+d+.9);g.connect(lp);out(lp);
+  fs.forEach(f=>[-7,7].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(g);o.start(t);o.stop(t+d+1)}))}
+ function bass(f,t,d){const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+Math.min(d,2.4));out(g);
+  const o=ac.createOscillator();o.type='triangle';o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+d)}
+ function sched(){const now=ac.currentTime;while(true){const loop=Math.floor(cursor/EV.length),ev=EV[cursor%EV.length],t=t0+loop*LEN+ev.t;if(t>now+.5)break;
+   if(t>now-.05){if(ev.k==='pno')pno(ev.f,t,ev.v);else if(ev.k==='bel')bel(ev.f,t,ev.v);else if(ev.k==='pad')pad(ev.f,t,ev.d);else bass(ev.f,t,ev.d)}cursor++}}
+ EV.sort((a,b)=>a.t-b.t);
+ return{start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();if(on)return;if(!master)init();
+   master.gain.cancelScheduledValues(ac.currentTime);master.gain.setValueAtTime(1.7,ac.currentTime);on=true;t0=ac.currentTime+.15;cursor=0;timer=setInterval(sched,120);sched();upd()}catch(e){}},
+  stop(){on=false;clearInterval(timer);try{master.gain.setTargetAtTime(.0001,ac.currentTime,.15)}catch(e){}upd()},get on(){return on}};
+})();
+function upd(){const b=$('#mus');if(b)b.textContent=Music.on?'♪ Zene: be':'♪ Zene: ki'}
+function musicBtn(){if($('#mus'))return;const b=document.createElement('button');b.id='mus';b.onclick=()=>{Music.on?Music.stop():Music.start()};document.body.appendChild(b);upd()}
+let tt;function toast(s){const t=$('#toast');t.innerHTML=s;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const SPARK=`<span class="gl"></span>`;
+const hotStyle=(i)=>`--d:${(7+(i*7)%4*.8).toFixed(1)}s;--o:-${((i*2.9)%9).toFixed(1)}s`;
+
+/* ---------- state ---------- */
+const KEY='karacsonyi-szoba-v1';
+let st={door:false,solved:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.solved))st=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- modal helpers ---------- */
+function open(html,onClose){$('#paper').innerHTML=`<button class="close" aria-label="Bezárás">×</button>`+html;$('#modal').classList.add('show');$('#paper .close').onclick=()=>{close();onClose&&onClose()};}
+function close(){$('#modal').classList.remove('show')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+function bad(m,t){chime(false);m.className='msg';void m.offsetWidth;m.className='msg bad';m.textContent=t}
+
+/* ================= DOOR ================= */
+const DOOR_SPOTS=[
+ {id:'mat',x:49.3,y:83.5,html:`<h2>A lábtörlő alatt</h2><p>Egy kis kártya lapul alatta:</p><p class="q">„Ez az ajtó négyjegyű kódzárral nyílik. Az első két számot a sál, a második kettőt a kép rejti. Jó nyomozást!”</p>`},
+ {id:'scarf',x:89.7,y:40,html:`<h2>A sál zsebében</h2><p>Egy összehajtott cetli:</p><p class="q">„Az első két szám: hányadik hónap az évben a december?”</p>`},
+ {id:'pic',x:7.5,y:25.7,html:`<h2>A kép mögött</h2><p>A keret hátuljára valaki ráírt valamit:</p><p class="q">„A második két szám: hány ablaka van egy hagyományos adventi naptárnak?”</p>`},
+ {id:'lock',x:67.8,y:40.5,lock:true}
+];
+function door(){
+ $('#lead').textContent='Karácsony előtt bezárult a nappali ajtaja, odabent vár a csupasz fenyőfa. Keresd meg a nyomokat, és nyisd ki a kódzárat! A nyomok rejtve vannak – figyeld a halvány felvillanásokat, és koppints rájuk!';
+ $('#count').textContent='Bejárat';
+ view.innerHTML=`<div class="scene" id="sc" style="aspect-ratio:602/799;max-height:78vh;margin:0 auto"><img src="door.jpg" alt="Bezárt fa ajtó kódzárral egy előszobában, lábtörlővel, képpel és sállal">${DOOR_SPOTS.map((s,i)=>`<button class="hot" style="left:${s.x}%;top:${s.y}%;${hotStyle(i)}" data-id="${s.id}" aria-label="Vizsgáld meg">${SPARK}</button>`).join('')}</div>`;
+ const sc=$('#sc');sc.style.width='min(100%,calc(78vh*602/799))';
+ view.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{const s=DOOR_SPOTS.find(d=>d.id===b.dataset.id);bell();if(s.lock)return keypad();open(s.html+`<p style="margin-top:14px"><button class="btn gold" id="okB">Megjegyeztem</button></p>`);$('#okB').onclick=close});
+}
+function keypad(){
+ let code='';
+ open(`<h2>Kódzár</h2><p>Írd be a négyjegyű kódot!</p><div class="screen" id="scr">____</div><div class="keypad">${[1,2,3,4,5,6,7,8,9,'C',0,'OK'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div><div class="msg" id="km" style="text-align:center"></div>`);
+ const scr=$('#scr'),m=$('#km');const draw=()=>scr.textContent=(code+'____').slice(0,4);
+ document.querySelectorAll('.keypad button').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;
+  if(k==='C'){code='';draw();return}
+  if(k==='OK'){let h='';try{h=await sha(code)}catch(e){}
+   if(h==='0d866ba9f9fd0f2cbb2134daf52356d2021a3686352d5c19d967305bf9e4bbdc'){m.className='msg good';m.textContent='Katt! Az ajtó kinyílt!';chime();setTimeout(()=>{close();enter()},900)}
+   else{bad(m,'Bzzz… rossz kód. Keresd a nyomokat!');code='';draw()}return}
+  if(code.length<4){code+=k;draw();chime(true)}});
+}
+function enter(){st.door=true;save();const sc=$('#sc');if(sc){sc.style.transition='transform 1s,opacity 1s';sc.style.transform='scale(1.6)';sc.style.opacity=0;setTimeout(room,900)}else room()}
+
+/* ================= ROOM ================= */
+const SETS=['Égősor','Piros üveggömbök','Arany gömbök','Ezüst girland','Szaloncukrok','Kék gömbök','Cukorbotok','Piros masnik','Hópelyhek','Csúcsdísz és ajándékok'].map(name=>({name}));
+/* ---------- tasks ---------- */
+const TASKS=[
+ {id:'kep',x:22.8,y:38,label:'Festmény',type:'jigsaw',title:'Az elcsúszott festmény',intro:'Valaki összekeverte a festmény darabjait! Koppints két darabra, hogy helyet cseréljenek, amíg össze nem áll a kép.'},
+ {id:'noveny',x:8.8,y:36,label:'Szobanövény',type:'choice',title:'A beszélő növény',intro:'A cserép mellett egy cetli:',q:'Hány hónapban van 28 nap?',opts:['Csak februárban, 1-ben','2-ben','Mind a 12-ben','Egyikben sem'],ans:2,why:'Beugratás volt: mindegyik hónapban van legalább 28 nap!'},
+ {id:'kanape',x:10,y:57,label:'Kanapé',type:'input',title:'Párnák közt',intro:'A párna alatt egy rénszarvas-rajz és egy kérdés:',q:'A Mikulás szánját 9 rénszarvas húzza (Rudolffal együtt). Hány lába van összesen a szánhúzó csapatnak?',ph:'szám',h:['76a50887d8f1c2e9301755428990ad81479ee21c25b43215cf524541e0503269']},
+ {id:'komod',x:23.7,y:51,label:'Komód',type:'pairs',title:'Ajándékhozók a nagyvilágban',intro:'A fiókban egy térkép. Párosítsd az országot azzal, aki ott az ajándékot hozza! Koppints egy országra, aztán a hozzá illő névre.',pairs:[['Magyarország','Jézuska'],['Olaszország','Befana boszorkány'],['Hollandia','Sinterklaas'],['USA','Santa Claus'],['Oroszország','Gyed Moroz (Fagy apó)']]},
+ {id:'ablak',x:92.5,y:37,label:'Ablak',type:'input',title:'Dal az ablak alatt',intro:'Az ablak alól kántálás hallatszik… a „Csendes éj” szól. Nézz utána a neten!',q:'Melyik évben adták elő először a „Csendes éj” című dalt?',links:gg('Csendes éj első előadása')+yt('Csendes éj magyarul'),ph:'évszám',h:['8ffe8459134b46975acd31df13a50c51dbeacf1c19a764bf1602ba7c73ffc8fb']},
+ {id:'asztal',x:8.8,y:82.5,label:'Dohányzóasztal',type:'choice',title:'Rejtvény az asztalon',intro:'Egy szalvétára írva:',q:'Egy kakas a háztető gerincére tojik egy tojást. Merre gurul le a tojás?',opts:['Jobbra','Balra','Egyenesen előre','Sehova – a kakas nem tojik tojást!'],ans:3,why:'Beugratás volt: a kakas nem tojik!'},
+ {id:'cserep',x:50,y:80,label:'Fenyő cserepe',type:'input',title:'A szaloncukros doboz',intro:'A cserép mellett egy félig üres szaloncukros doboz és egy cédula:',q:'A dobozban 24 szaloncukor volt. A macska megette a harmadát, aztán Nagyi a maradék felét. Hány szaloncukor maradt?',ph:'szám',h:['2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3']},
+ {id:'fuggony',x:80,y:37,label:'Függöny',type:'memory',title:'A függöny mögötti kártyák',intro:'A függöny mögött 12 lefordított kártya. Találd meg az összes párt!'},
+ {id:'szonyeg',x:12.5,y:88,label:'Szőnyeg',type:'input',title:'A szőnyeg alatt',intro:'A szőnyeg alatt egy régi mozijegy: „Reszkessetek, betörők!” Nézd meg az előzetest!',q:'Melyik városba repül el Kevin családja a filmben?',links:yt('Reszkessetek betörők előzetes')+gg('Reszkessetek betörők Kevin családja hova utazik'),ph:'város',h:['0dc223048f744b26e55dc690d195e23dd583123a5b1960c43cfe7d6b42891a40','1670f2e42fefa5044d59a65349e47c566009488fc57d7b4376dd5787b59e3c57']},
+ {id:'napfeny',x:77.5,y:87.5,label:'Napfolt a padlón',type:'choice',title:'Fejtörő a napfényben',intro:'A padlón a napfény betűket rajzol:',q:'Egy hóember-figura és egy cukorbot együtt 110 Ft. A hóember 100 Ft-tal drágább a cukorbotnál. Mennyibe kerül a cukorbot?',opts:['10 Ft','5 Ft','1 Ft','0 Ft'],ans:1,why:'Ha a cukorbot 10 Ft lenne, a hóember 110 Ft, az együtt 120. Helyesen: 5 + 105 = 110.'},
+ {id:'bogre',x:6.3,y:68.8,label:'Bögre',type:'input',title:'A bögre alján',intro:'A bögre aljára valaki egy kérdést firkantott – egy céges buli emléke…',q:'Hány masni szerepel a kölcsönadott csúnyapulcsis pólón? :)',ph:'szám',h:['e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683','18e1dd392168f601d0e568612a2bf40e6555c033e033b580ae6627d8aeee1150']},
+ {id:'karfa',x:20,y:70,label:'Kanapé karfája',type:'input',title:'Fotó a karfán',intro:'A kanapé karfáján egy fénykép hever a konyháról.',q:'Hány díszített faléc került a konyhapultra?',ph:'szám',h:['d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35','ff1cf0d1c657b791cc2ccaa32f4bf5bd720e16c399f6da06849a4dea42550aec','ff47bb1aedd9ede5de2a7bad5131d5d109bdf397b52c2b95f5fda6e2d755dc67']},
+ {id:'falfeny',x:70,y:19,label:'Fényfolt a falon',type:'input',title:'Árnyjáték a falon',intro:'A falon táncoló fényfolt egy ismerős bejáratot rajzol ki…',q:'Hány darab kisház van a recepció bejáratánál?',ph:'szám',h:['4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a','358987f593bc975e3042a001a8025342b14475892a848904bea276e48028725a']},
+ {id:'zsak',x:41,y:87.5,label:'Vászon a cserép alatt',type:'input',title:'A vászonzsák titka',intro:'A cserép alatti vászon alól egy dekorációs fotó kandikál ki.',q:'Miből készültek a dekor karácsonyfák?',ph:'anyag',h:['f3effe939b8cd663fd664df1442d1f0f5a35b69b5337aba6dc6c00ec5c4bfd1c','cd6cacac67038067f8b35b3505456deecd835c5c605d5be2c6c45d6e1872d2e4','d542de9bee5262e1a97fb0b9ecceab960b4cf345e0806b5119426187e25cdef0','7ec87b0ebe004265a8c163c37bdc2340f78f3b60e9eeca67534d8c5c101f28a1','d70f3e80df5968a1d3af351e3157309d576b2c4015e7f7968a5989f55809700d','7ebd80079f0a1b6a0fdeaa6cd8027ed8f53f7e1c2b8e0a77f4451777f3999193']}
+];
+
+function room(){
+ $('#lead').innerHTML='Bent vagy! A fenyő még csupasz. A szobában tizennégy tárgy rejt feladatot – keresd a halvány felvillanásokat! Minden megoldott feladat után új díszek kerülnek a fára, és odakint lassan besötétedik.';
+ view.innerHTML=`<div class="scene" id="sc" style="aspect-ratio:1">
+  <img id="imgA" src="s0.jpg" alt="Nappali egy fenyőfával" style="position:absolute;inset:0;transition:opacity 1.6s">
+  <img id="imgB" src="s0.jpg" alt="" style="position:absolute;inset:0;opacity:0;transition:opacity 1.6s">
+  ${TASKS.map((t,i)=>`<button class="hot ${st.solved.includes(t.id)?'done':''}" style="left:${t.x}%;top:${t.y}%;${hotStyle(i+4)}" data-id="${t.id}" aria-label="${t.label}">${SPARK}</button>`).join('')}
+ </div>
+ <p style="text-align:center;margin-top:12px"><button class="btn ghost" id="resetB" style="color:var(--mut);background:#ffffff14">Újrakezdés</button></p>`;
+ view.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{bell();task(TASKS.find(t=>t.id===b.dataset.id))});
+ $('#resetB').onclick=()=>{open(`<h2>Újrakezdés?</h2><p>Minden dísz lekerül a fáról, és az ajtó újra bezárul.</p><p><button class="btn" id="yesB">Igen, újrakezdem</button></p>`);$('#yesB').onclick=()=>{st={door:false,solved:[]};save();close();door()}};
+ render(false);
+ if(st.solved.length>=TASKS.length)admire(false);
+}
+let shown=-1;const TOTAL=TASKS.length;const stageOf=n=>n>=TOTAL?10:Math.min(9,Math.round(n*10/TOTAL));
+function render(animate){
+ const done=st.solved.length,n=stageOf(done);
+ $('#count').textContent=`Feladatok: ${done} / ${TOTAL}`;
+ if(done>0)$('#lead').textContent=done<TOTAL?`Már ${n} díszkészlet került a fára. Még ${TOTAL-done} feladat lapul a szobában – keresd a halvány felvillanásokat!`:'A fa teljes díszben ragyog. Boldog karácsonyt!';
+ const A=$('#imgA'),B=$('#imgB');
+ if(!animate||shown<0){A.src=`s${n}.jpg`;B.style.opacity=0;shown=n}
+ else if(n!==shown){B.style.transition='none';B.style.opacity=0;B.src=`s${n}.jpg`;
+  const go=()=>{B.style.transition='opacity 1.8s';requestAnimationFrame(()=>{B.style.opacity=1});setTimeout(()=>{A.src=B.src;setTimeout(()=>{B.style.transition='none';B.style.opacity=0},60)},1900)};
+  B.decode?B.decode().then(go,go):(B.onload=go);shown=n}
+ if(n<10){const pre=new Image();pre.src=`s${n+1}.jpg`}
+ if(done>=TOTAL&&animate)setTimeout(finale,2200);
+}
+function solved(t){const before=stageOf(st.solved.length);if(!st.solved.includes(t.id))st.solved.push(t.id);save();
+ const after=stageOf(st.solved.length);chime();setTimeout(chime,300);
+ document.querySelector(`.hot[data-id="${t.id}"]`)?.classList.add('done');
+ close();render(true);
+ if(after>before)toast(`Új dísz került a fára: <span style="color:var(--gold)">${SETS[after-1].name}</span>`);
+ else toast(`Helyes! (${st.solved.length}/${TOTAL}) A következő feladat után újabb dísz kerül a fára.`);
+}
+const okBtn=t=>`<p style="margin-top:14px"><button class="btn gold" id="doneB">Feldíszítem a fát!</button></p>`;
+function win(t,extra=''){const m=$('#tm');if(m){m.className='msg good';m.innerHTML='Helyes! '+extra}const d=document.createElement('div');d.innerHTML=okBtn(t);$('#paper').appendChild(d);$('#doneB').onclick=()=>solved(t);$('#doneB').focus()}
+
+function task(t){
+ const head=`<h2>${t.title}</h2><p>${t.intro}</p>`;
+ if(t.type==='choice'){
+  open(head+`<p class="q">${t.q}</p><div class="opts">${t.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="msg" id="tm"></div>`);
+  let done=false;document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;if(+b.dataset.i===t.ans){done=true;b.classList.add('good');win(t,t.why)}else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');bad($('#tm'),'Nem ez az! Gondold át még egyszer…')}});
+ }
+ if(t.type==='input'){
+  open(head+`<p class="q">${t.q}</p>${t.links||''}<form class="row" id="tf"><input id="ti" autocomplete="off" inputmode="${t.ph==='szám'||t.ph==='évszám'?'numeric':'text'}" placeholder="Válasz: ${t.ph}" aria-label="Válasz"><button class="btn">OK</button></form><div class="msg" id="tm"></div>`);
+  let done=false;$('#tf').onsubmit=async e=>{e.preventDefault();if(done)return;const v=norm($('#ti').value);let h='';try{h=await sha(v)}catch(err){}
+   if(t.h.includes(h)){done=true;win(t)}else bad($('#tm'),v?'Nem stimmel. Számold / nézd meg újra!':'Írj be valamit!')};
+ }
+ if(t.type==='jigsaw'){
+  open(head+`<div class="jig" id="jg"></div><div class="msg" id="tm" style="text-align:center"></div>`);
+  let order;do{order=shuffle([0,1,2,3,4,5,6,7,8])}while(order.every((v,i)=>v===i));let sel=-1,done=false;
+  const draw=()=>{$('#jg').innerHTML=order.map((p,i)=>`<button data-i="${i}" aria-label="Darab ${i+1}" class="${i===sel?'sel':''}" style="background-image:url(s0.jpg);background-position:${(p%3)*50}% ${Math.floor(p/3)*50}%"></button>`).join('');
+   document.querySelectorAll('#jg button').forEach(b=>b.onclick=()=>{if(done)return;const i=+b.dataset.i;if(sel<0){sel=i;draw();return}if(sel!==i){[order[sel],order[i]]=[order[i],order[sel]];chime(true)}sel=-1;draw();
+    if(order.every((v,k)=>v===k)){done=true;win(t,'Összeállt a kép!')}})};draw();
+ }
+ if(t.type==='pairs'){
+  const L=shuffle(t.pairs.map(p=>p[0])),R=shuffle(t.pairs.map(p=>p[1]));let sel=null,ok=0;
+  open(head+`<div class="pairs"><div class="col">${L.map(x=>`<button data-l="${x}">${x}</button>`).join('')}</div><div class="col">${R.map(x=>`<button data-r="${x}">${x}</button>`).join('')}</div></div><div class="msg" id="tm"></div>`);
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;document.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;const good=t.pairs.some(p=>p[0]===sel.dataset.l&&p[1]===b.dataset.r);
+   if(good){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');sel=null;ok++;chime();if(ok===t.pairs.length)win(t,'Minden pár a helyén!')}
+   else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');bad($('#tm'),'Ez a pár nem stimmel.')}});
+ }
+ if(t.type==='memory'){
+  const ICONS=Object.fromEntries(['red','blue','gold','candy','bow','flake'].map(k=>[k,`<img src="o_${k}.jpg" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:7px">`]));
+  const deck=shuffle([...Object.keys(ICONS),...Object.keys(ICONS)]);let open1=null,lock=false,found=0;
+  open(head+`<div class="mem">${deck.map((k,i)=>`<button class="card" data-k="${k}" aria-label="Kártya ${i+1}"><span class="in"><span class="f"></span><span class="b">${ICONS[k]}</span></span></button>`).join('')}</div><div class="msg" id="tm"></div>`);
+  document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('open'))return;c.classList.add('open');
+   if(!open1){open1=c;return}
+   if(open1.dataset.k===c.dataset.k){open1.classList.add('ok');c.classList.add('ok');open1=null;found++;chime();if(found===6)win(t,'Megvan mind a 6 pár!')}
+   else{lock=true;const a=open1;open1=null;setTimeout(()=>{a.classList.remove('open');c.classList.remove('open');lock=false},800)}});
+ }
+}
+
+function finale(){
+ confetti();
+ const img=n=>`<img src="o_${n}.jpg" alt="" style="width:30%;max-width:120px;aspect-ratio:1;object-fit:cover;border-radius:14px;box-shadow:0 6px 16px #0006">`;
+ open(`<div style="text-align:center"><h2 style="font-size:40px">Boldog karácsonyt!</h2><p>Megoldottad az összes feladatot! A fenyő teljes díszben ragyog, a fa alatt pedig ott várnak az ajándékok – kezdődhet a karácsony!</p><div style="display:flex;gap:10px;justify-content:center;margin:12px 0 16px">${img('star')}${img('gift')}${img('red')}</div><button class="btn gold" id="admB">Megcsodálom a karácsonyfát</button></div>`);
+ $('#admB').onclick=()=>{close();admire(true)};
+}
+const LIGHTS=[[63.83, 35.85], [56.91, 56.93], [40.66, 42.5], [63.87, 42.09], [62.49, 51.07], [35.02, 55.0], [54.29, 37.24], [63.87, 37.91], [44.17, 57.74], [53.64, 30.91], [61.35, 35.06], [42.52, 38.6], [54.98, 49.3], [40.05, 38.44], [55.12, 44.7], [59.65, 43.43], [39.98, 56.23], [38.04, 63.28], [55.02, 30.4], [34.04, 61.8], [45.43, 65.19], [32.51, 53.6], [57.14, 23.37], [68.06, 44.07], [33.18, 50.29], [68.5, 62.68], [50.24, 45.59], [61.34, 55.54], [52.2, 44.96], [67.85, 52.96], [56.85, 16.76], [50.98, 24.06], [56.57, 35.93], [35.19, 47.6], [41.87, 59.14], [46.58, 45.54], [65.14, 53.06], [47.62, 57.91], [49.41, 60.58], [60.4, 47.91], [61.75, 49.03], [51.78, 13.96], [47.37, 18.79], [48.6, 40.68], [67.3, 42.68], [61.17, 46.17], [55.71, 66.18], [59.99, 55.89], [41.34, 57.17], [65.41, 63.87], [48.9, 26.2], [40.08, 39.84], [61.74, 47.46], [37.32, 49.62], [68.2, 50.89], [70.55, 58.39], [39.21, 45.95], [51.76, 65.96], [52.2, 57.75], [61.3, 58.6], [48.04, 15.83], [55.28, 28.28], [60.58, 37.43], [41.54, 37.68], [57.92, 43.51], [46.11, 30.28], [50.22, 31.13], [45.3, 38.69], [37.98, 51.39], [52.69, 21.42], [63.01, 54.97], [48.61, 59.1], [47.71, 30.81], [65.16, 42.27], [64.63, 45.51], [35.92, 46.38], [71.55, 59.69], [36.32, 62.76], [63.65, 33.3], [50.3, 37.71], [67.45, 63.46], [41.13, 63.49], [38.87, 35.84], [62.47, 46.05], [69.99, 53.58], [34.03, 53.86], [66.84, 61.89], [55.93, 21.49], [42.0, 24.05], [43.75, 43.31], [44.34, 53.56], [55.46, 31.88], [65.47, 50.07], [61.72, 65.36], [50.44, 11.32], [49.63, 42.26], [54.19, 47.0], [57.9, 59.32], [55.93, 15.45], [42.15, 18.21], [45.84, 25.78], [44.95, 29.72], [41.32, 33.34], [60.27, 33.26], [52.09, 40.21], [66.62, 49.27], [70.23, 52.09], [44.8, 56.5], [58.22, 34.01], [69.77, 55.02], [52.08, 54.95], [65.71, 67.34], [61.69, 31.17], [48.73, 38.99], [37.26, 45.15], [33.36, 46.79], [69.47, 49.3], [52.79, 53.13], [62.77, 56.34], [48.08, 65.08], [51.12, 16.65], [58.38, 18.06], [46.15, 22.74], [38.78, 47.19], [70.47, 50.48], [49.54, 65.68], [57.8, 14.95], [46.33, 17.19], [52.43, 32.97], [62.28, 37.48]];
+function admire(music){
+ const sc=$('#sc');if(!sc||sc.dataset.adm)return;sc.dataset.adm=1;
+ sc.insertAdjacentHTML('beforeend',`<div id="nightW" style="position:absolute;left:86%;top:0;width:14%;height:76%;background:linear-gradient(#05081c,#0d1638);mix-blend-mode:multiply;opacity:0;transition:opacity 30s ease;pointer-events:none"></div><div id="nightR" style="position:absolute;inset:0;background:#0a0d26;mix-blend-mode:multiply;opacity:0;transition:opacity 30s ease;pointer-events:none"></div><div id="tw" style="position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen">${LIGHTS.map(([x,y],i)=>`<span style="left:${x}%;top:${y}%;animation-duration:${(2.6+(i*37%23)/10).toFixed(1)}s;animation-delay:-${(i*53%40/10).toFixed(1)}s"></span>`).join('')}</div>`);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#nightW').style.opacity=.8;$('#nightR').style.opacity=.32}));
+ $('#lead').textContent='Boldog karácsonyt! Odakint lassan leszáll az este, a fán pislákolnak a fények.';
+ musicBtn();if(music)Music.start();
+}
+function confetti(){const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(c);
+ const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const R=(a,b)=>a+Math.random()*(b-a);const p=Array.from({length:160},()=>({x:R(0,c.width),y:R(-c.height,0),v:R(120,260),r:R(0,6),s:R(6,11),c:['#d62839','#ffd166','#2fa15e','#fff','#3a86ff'][Math.floor(R(0,5))]}));
+ const t0=performance.now();let last=t0;const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v*dt;q.r+=dt*5;x.save();x.translate(q.x+Math.sin(q.r)*10,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});if(now-t0<6000)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
+
+if(st.door)room();else door();
+}
+</script>
+</body>
+</html>
